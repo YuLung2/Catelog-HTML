@@ -3,16 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>catalogue-ui-duplicate</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <title>安全申領目錄</title>
+  //fonts.googleapis.com">
+  //fonts.gstatic.com" crossorigin>
+  //fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    :root {--bg:#050505;--panel:#0b0b0c;--panel-2:#111214;--panel-3:#151618;--line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.22);--text:#f5f5f5;--muted:#a7a7ad;--muted-2:#7d7f86;--success-bg:#daf7e5;--success-text:#2a7f4f;--shadow:0 16px 40px rgba(0,0,0,.35);}
+    :root {--bg:#050505;--panel:#0b0b0c;--panel-2:#111214;--panel-3:#151618;--line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.22);--text:#f5f5f5;--muted:#a7a7ad;--muted-2:#7d7f86;--success-bg:#daf7e5;--success-text:#2a7f4f;--shadow:0 16px 40px rgba(0,0,0,.35);--accent:#0bbf72;}
     * { box-sizing:border-box; }
     html, body { margin:0; min-height:100%; background:var(--bg); color:var(--text); }
     body { font-family:"Inter","Noto Sans TC",sans-serif; overflow:hidden; }
     button, input { font:inherit; }
+
+    /* Front page */
+    .front-page { min-height:100vh; background:radial-gradient(circle at top, rgba(255,255,255,.04), transparent 55%), var(--bg); display:flex; flex-direction:column; }
+    .front-topbar { height:60px; padding:0 32px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.12); background:#050505; }
+    .front-logo { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:800; letter-spacing:.03em; }
+    .front-logo-mark { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#ff6b3c,#ffb347); display:grid; place-items:center; font-weight:900; font-size:16px; color:#111; }
+    .front-top-links { display:flex; gap:20px; font-size:13px; color:var(--muted-2); }
+    .front-main { flex:1; padding:26px 32px 40px; overflow:auto; }
+    .front-hero-row { display:grid; grid-template-columns:minmax(0,2.3fr) minmax(0,1.7fr); gap:18px; margin-bottom:30px; }
+    .front-hero-card { border-radius:18px; padding:20px 24px; background:radial-gradient(circle at top left, #ff8456, #d62839 58%, #781c2f 100%); color:#fff; position:relative; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.55); }
+    .front-hero-eyebrow { font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.9; margin-bottom:8px; }
+    .front-hero-title { font-size:26px; font-weight:900; margin-bottom:6px; }
+    .front-hero-sub { font-size:14px; max-width:360px; opacity:.92; margin-bottom:16px; line-height:1.5; }
+    .front-hero-bullets { font-size:13px; margin-bottom:18px; opacity:.95; }
+    .front-hero-bullets span { display:inline-block; margin-right:10px; }
+    .front-hero-cta { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px; border:none; background:#111; color:#fff; font-size:14px; font-weight:700; cursor:pointer; }
+    .front-hero-tag { position:absolute; right:18px; bottom:16px; font-size:11px; padding:6px 10px; border-radius:999px; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.24); }
+    .front-hero-secondary { border-radius:18px; padding:20px 22px; background:linear-gradient(135deg,#1b3448,#163142 45%,#101822 100%); color:#e7f5ff; box-shadow:0 18px 40px rgba(0,0,0,.55); display:flex; flex-direction:column; justify-content:space-between; }
+    .front-hero-secondary h3 { margin:0 0 6px; font-size:18px; font-weight:800; }
+    .front-hero-secondary p { margin:0 0 12px; font-size:13px; line-height:1.5; }
+    .front-hero-secondary ul { margin:0 0 12px 16px; padding:0; font-size:12px; }
+    .front-hero-secondary li { margin-bottom:4px; }
+    .front-hero-chip { align-self:flex-start; padding:6px 11px; border-radius:999px; border:1px solid rgba(255,255,255,.2); font-size:11px; display:inline-flex; align-items:center; gap:6px; }
+    .front-section-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+    .front-section-title h2 { margin:0; font-size:18px; font-weight:800; }
+    .front-section-title span { font-size:13px; color:var(--muted-2); }
+    .front-category-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:14px; margin-bottom:18px; }
+    .front-cat-card { border-radius:16px; background:#141518; border:1px solid rgba(255,255,255,.08); padding:16px 14px; display:flex; flex-direction:column; gap:10px; cursor:pointer; transition:background .16s ease, transform .12s ease, box-shadow .12s ease, border-color .16s ease; min-height:110px; }
+    .front-cat-card:hover { background:#1b1d22; transform:translateY(-2px); box-shadow:0 12px 26px rgba(0,0,0,.55); border-color:rgba(11,191,114,.9); }
+    .front-cat-icon { width:34px; height:34px; border-radius:12px; background:rgba(255,255,255,.06); display:grid; place-items:center; font-size:18px; }
+    .front-cat-label-main { font-size:14px; font-weight:700; }
+    .front-cat-label-sub { font-size:11px; color:var(--muted-2); }
+    .front-hint-row { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted-2); }
+    .front-hint-row button { border:none; background:none; padding:0; color:var(--accent); cursor:pointer; font-size:12px; }
+
+    /* Catalogue app (existing) */
     .app { height:100vh; display:grid; grid-template-rows:32px 1fr; background:radial-gradient(circle at top, rgba(255,255,255,.025), transparent 28%), var(--bg); }
     .top-alert { display:flex; align-items:center; justify-content:space-between; padding:0 14px; background:#2a1408; color:#8d5d44; border-bottom:1px solid rgba(255,145,86,.12); font-size:10px; letter-spacing:.01em; white-space:nowrap; }
     .top-alert .right { display:flex; align-items:center; gap:14px; }
@@ -36,7 +72,7 @@
     .search { position:relative; }
     .search input { width:100%; height:42px; border-radius:14px; background:#070809; border:1px solid rgba(255,255,255,.12); color:#eaeaea; padding:0 18px 0 44px; outline:none; font-size:14px; }
     .search svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#7d8088; }
-    .toolbar-link { color:#d3d5db; font-size:14px; white-space:nowrap; }
+    .toolbar-link { color:#d3d5db; font-size:14px; white-space:nowrap; cursor:pointer; }
     .cart-btn { height:42px; padding:0 16px; border:0; border-radius:14px; background:#f4f4f5; color:#111; display:inline-flex; align-items:center; gap:9px; font-weight:800; white-space:nowrap; }
     .products { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:10px; }
     .product { background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid var(--line-2); border-radius:16px; padding:8px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.02); min-width:0; }
@@ -63,12 +99,116 @@
     .sidebar::-webkit-scrollbar-thumb, .main::-webkit-scrollbar-thumb { background:rgba(255,255,255,.1); border-radius:999px; }
     .highlight-match { outline:2px solid #ffd56a; outline-offset:0; box-shadow:0 0 0 3px rgba(255,213,106,.12); }
     .no-results { grid-column:1 / -1; padding:24px; border:1px dashed rgba(255,255,255,.18); border-radius:16px; color:#cfcfd4; text-align:center; }
-    @media (max-width:1180px) { body { overflow:auto; } .app { height:auto; min-height:100vh; } .shell { grid-template-columns:1fr; } .sidebar, .floating { display:none; } .main { padding:16px; } .toolbar { grid-template-columns:52px 1fr; } .toolbar-link, .cart-btn { grid-column:auto; } .products { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-    @media (max-width:760px) { .products { grid-template-columns:1fr; } }
+
+    @media (max-width:1180px) {
+      body { overflow:auto; }
+      .front-main { padding:18px 16px 28px; }
+      .front-hero-row { grid-template-columns:1fr; }
+      .front-category-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .app { height:auto; min-height:100vh; }
+      .shell { grid-template-columns:1fr; }
+      .sidebar, .floating { display:none; }
+      .main { padding:16px; }
+      .toolbar { grid-template-columns:52px 1fr; }
+      .toolbar-link, .cart-btn { grid-column:auto; }
+      .products { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width:760px) {
+      .front-category-grid { grid-template-columns:1fr; }
+      .products { grid-template-columns:1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- Front page -->
+  <div id="frontPage" class="front-page">
+    <header class="front-topbar">
+      <div class="front-logo">
+        <div class="front-logo-mark">S</div>
+        <span>Site Safety Catalogue</span>
+      </div>
+      <div class="front-top-links">
+        <span>安全用品目錄</span>
+        <span>申領流程</span>
+        <span>使用守則</span>
+      </div>
+    </header>
+    <main class="front-main">
+      <section class="front-hero-row">
+        <article class="front-hero-card">
+          <div class="front-hero-eyebrow">SAFETY FIRST · 人人有責</div>
+          <div class="front-hero-title">上工前先檢查，合適裝備保你一日平安。</div>
+          <p class="front-hero-sub">白帽、反光衣、安全鞋，由頭到腳做足防護，減少意外，令同事同家人都放心。</p>
+          <div class="front-hero-bullets">
+            <span>• 安全裝備唔慳用，意外先會慳少少</span>
+            <span>• 見到危險要即時報</span>
+            <span>• 工友互相提醒，安全加倍</span>
+          </div>
+          <button class="front-hero-cta" type="button" data-front-department="safety">
+            <span>立即揀選安全用品</span>
+            <span>➜</span>
+          </button>
+          <div class="front-hero-tag">工地安全標語 · Demo 版</div>
+        </article>
+        <article class="front-hero-secondary">
+          <div>
+            <h3>今日記得戴好安全帽、扣好安全帶。</h3>
+            <p>高空作業前先檢查錨點、繩索同安全帶狀況，任何磨損或懷疑即時停用並更換。</p>
+            <u
+            <ul>
+              >每日開工前做一次自我檢查</l/li>
+              >遇到設備損耗，唔好硬撐，用系統申領新裝備</l/li>
+              >安全裝備係保命工具，不是裝飾</li>
+            </ul>
+          </div>
+          <div class="front-hero-chip">
+            <span>🔐 安全文化由你開始</span>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <div class="front-section-title">
+          <h2>What would you like to find?</h2>
+          <span>點擊下列類別，開始瀏覽貨品。</span>
+        </div>
+        <div class="front-category-grid">
+          <button class="front-cat-card" type="button" data-front-department="safety">
+            <div class="front-cat-icon">🦺</div>
+            <div class="front-cat-label-main">安全用品</div>
+            <div class="front-cat-label-sub">安全帽、反光衣、安全鞋、防墮裝備等</div>
+          </button>
+          <button class="front-cat-card" type="button" data-front-department="material">
+            <div class="front-cat-icon">🧱</div>
+            <div class="front-cat-label-main">材料</div>
+            <div class="front-cat-label-sub">水泥、建築砂、鋼筋等建築材料</div>
+          </button>
+          <button class="front-cat-card" type="button" data-front-department="tool">
+            <div class="front-cat-icon">🛠️</div>
+            <div class="front-cat-label-main">工具</div>
+            <div class="front-cat-label-sub">手工具、電動工具、維修工具</div>
+          </button>
+          <button class="front-cat-card" type="button" data-front-department="equipment">
+            <div class="front-cat-icon">⚙️</div>
+            <div class="front-cat-label-main">設備</div>
+            <div class="front-cat-label-sub">梯、照明燈、風扇等工地設備</div>
+          </button>
+          <button class="front-cat-card" type="button" data-front-department="all">
+            <div class="front-cat-icon">📦</div>
+            <div class="front-cat-label-main">所有貨品</div>
+            <div class="front-cat-label-sub">一次過瀏覽全部現有貨品</div>
+          </button>
+        </div>
+        <div class="front-hint-row">
+          <span>貼士：揀好類別之後，可以再用編號或名稱搜尋，例如「HL-WH-001」。</span>
+          <button type="button" id="frontGoToAll">直接進入目錄頁面</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Catalogue app -->
+  <div id="catalogueApp" class="app" style="display:none;">
     <div class="top-alert">
       <div>ⓘ Demo 模式：目前資料僅會顯示金額流程資料（申領、採購單、庫存等），角色與權限可能略有差異。</div>
       <div class="right"><span>目前：f35a1a3 ・ GitHub main ・ a003950</span><span class="pill-sync">不同步</span></div>
@@ -77,7 +217,7 @@
       <aside class="sidebar">
         <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:8px;">
           <div class="icon-box" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">ircle cx="9" cy="21" r="1"></circle>ircle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
           </div>
           <div><h3>申領目錄</h3><div class="sub">依分類瀏覽，搜尋並將貨品加入購物車。</div></div>
         </div>
@@ -90,18 +230,19 @@
       <main class="main">
         <div class="toolbar">
           <div></div>
-          <label class="search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg>
+          abel class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">ircle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg>
             <input id="searchInput" type="text" placeholder="掃描或輸入貨品編號（例如 WH-001）或名稱..." />
           </label>
-          <div class="toolbar-link">目錄主檔 ›</div>
-          <button class="cart-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>購物車（0）</button>
+          <div class="toolbar-link" id="backToFront">返回首頁</div>
+          <button class="cart-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">ircle cx="9" cy="21" r="1"></circle>ircle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>購物車（0）</button>
         </div>
         <section class="products" id="products"></section>
       </main>
       <div class="floating"><button class="float-btn" aria-label="篩選選單"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg></button></div>
     </div>
   </div>
+
   <script>
     const departments = [
       { id: 'all', name: '所有貨品', count: 24, dark: true },
@@ -111,25 +252,244 @@
       { id: 'equipment', name: '設備', count: 6 }
     ];
     const categories = [
-      { id: 'helmet', name: '頭部防護', count: 3 },{ id: 'eye', name: '眼面防護', count: 3 },{ id: 'respiratory', name: '呼吸防護', count: 3 },{ id: 'hearing', name: '聽力防護', count: 3 },{ id: 'glove', name: '手部防護', count: 3 },{ id: 'foot', name: '足部防護', count: 3 },{ id: 'body', name: '身體防護', count: 3 },{ id: 'fall', name: '防墮裝備', count: 3 }
+      { id: 'helmet', name: '頭部防護', count: 3 },
+      { id: 'eye', name: '眼面防護', count: 3 },
+      { id: 'respiratory', name: '呼吸防護', count: 3 },
+      { id: 'hearing', name: '聽力防護', count: 3 },
+      { id: 'glove', name: '手部防護', count: 3 },
+      { id: 'foot', name: '足部防護', count: 3 },
+      { id: 'body', name: '身體防護', count: 3 },
+      { id: 'fall', name: '防墮裝備', count: 3 }
     ];
-    const productData = { helmet:[{ sku:'HL-WH-001', title:'安全帽（白色 ABS）', qty:'項', desc:'白色', meta:'安全帽', image:'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80' },{ sku:'HL-BL-001', title:'安全帽｜藍鋼系列', qty:'頂', desc:'藍色工程安全帽', meta:'安全帽', image:'https://images.unsplash.com/photo-1623060743105-55dbd4099df2?auto=format&fit=crop&w=1200&q=80' },{ sku:'HL-YL-003', title:'安全帽｜黃盾標準款', qty:'頂', desc:'黃色工地頭部防護', meta:'安全帽', image:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80' }], eye:[{ sku:'EP-GL-001', title:'防霧護目鏡', qty:'副', desc:'透明防霧鏡片', meta:'眼面防護', image:'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1200&q=80' },{ sku:'EP-FS-002', title:'全罩面屏', qty:'件', desc:'防飛濺透明面罩', meta:'眼面防護', image:'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80' },{ sku:'EP-WD-003', title:'焊接護目面罩', qty:'個', desc:'深色防強光設計', meta:'眼面防護', image:'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80' }], respiratory:[{ sku:'RP-MS-001', title:'一次性防塵口罩', qty:'盒', desc:'P2 級別，20 個裝', meta:'呼吸防護', image:'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80' },{ sku:'RP-RS-002', title:'半面式呼吸器', qty:'個', desc:'可更換濾芯設計', meta:'呼吸防護', image:'https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=1200&q=80' },{ sku:'RP-FL-003', title:'濾盒組件', qty:'對', desc:'適用粉塵與有機氣體', meta:'呼吸防護', image:'https://images.unsplash.com/photo-1583912086296-be5e8e6b2875?auto=format&fit=crop&w=1200&q=80' }], hearing:[{ sku:'HR-EP-001', title:'矽膠耳塞', qty:'對', desc:'柔軟貼耳，高降噪', meta:'聽力防護', image:'https://images.unsplash.com/photo-1580894908361-967195033215?auto=format&fit=crop&w=1200&q=80' },{ sku:'HR-MF-002', title:'降噪耳罩', qty:'副', desc:'適合高噪音環境', meta:'聽力防護', image:'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80' },{ sku:'HR-HM-003', title:'安全帽掛耳罩', qty:'副', desc:'可直接安裝於頭盔', meta:'聽力防護', image:'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1200&q=80' }], glove:[{ sku:'GL-CU-001', title:'耐切割手套', qty:'雙', desc:'Level 5, Size L', meta:'手部防護', image:'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=1200&q=80' },{ sku:'GL-RB-002', title:'防滑橡膠手套', qty:'雙', desc:'加厚掌面，防滑抓握', meta:'手部防護', image:'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=1200&q=80' },{ sku:'GL-HV-003', title:'耐熱工作手套', qty:'雙', desc:'適合高溫焊接工序', meta:'手部防護', image:'https://images.unsplash.com/photo-1604147495798-57beb5d6af73?auto=format&fit=crop&w=1200&q=80' }], foot:[{ sku:'FT-BT-001', title:'鋼頭安全鞋', qty:'對', desc:'防滑鞋底，黑色', meta:'足部防護', image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80' },{ sku:'FT-CV-002', title:'防滑鞋套', qty:'對', desc:'雨天地盤臨時使用', meta:'足部防護', image:'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1200&q=80' },{ sku:'FT-WB-003', title:'防水工作靴', qty:'對', desc:'耐泥水與濕滑地面', meta:'足部防護', image:'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1200&q=80' }], body:[{ sku:'BD-VS-001', title:'反光背心', qty:'件', desc:'高可視度黃色款', meta:'身體防護', image:'https://images.unsplash.com/photo-1599058917765-a780eda07a3e?auto=format&fit=crop&w=1200&q=80' },{ sku:'BD-RN-002', title:'防水雨衣套裝', qty:'套', desc:'輕量防風防水', meta:'身體防護', image:'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1200&q=80' },{ sku:'BD-CT-003', title:'防護連身衣', qty:'件', desc:'防塵抗污一次性設計', meta:'身體防護', image:'https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=1200&q=80' }], fall:[{ sku:'FL-HN-001', title:'全身式安全帶', qty:'件', desc:'五點式固定設計', meta:'防墮裝備', image:'https://images.unsplash.com/photo-1604147706283-e29ca8f7d504?auto=format&fit=crop&w=1200&q=80' },{ sku:'FL-LN-002', title:'雙鉤緩衝繩', qty:'條', desc:'附緩衝包與雙掛鉤', meta:'防墮裝備', image:'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80' },{ sku:'FL-AN-003', title:'可攜式錨點帶', qty:'條', desc:'高空作業固定點配件', meta:'防墮裝備', image:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80' }] };
-    const materialItems = [{ sku:'MT-CM-001', title:'水泥（50kg）', qty:'包', desc:'一般建築用途', meta:'材料', image:'https://images.unsplash.com/photo-1513467655676-561b7d489a88?auto=format&fit=crop&w=1200&q=80' },{ sku:'MT-SD-002', title:'建築砂', qty:'袋', desc:'篩選細砂', meta:'材料', image:'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80' },{ sku:'MT-ST-003', title:'鋼筋束', qty:'束', desc:'高強度結構鋼筋', meta:'材料', image:'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80' }];
-    const toolItems = [{ sku:'TL-HM-001', title:'鋼柄鐵鎚', qty:'把', desc:'防滑手柄', meta:'工具', image:'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80' },{ sku:'TL-DR-002', title:'充電電鑽', qty:'部', desc:'雙電池套裝', meta:'工具', image:'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1200&q=80' },{ sku:'TL-WR-003', title:'活動扳手', qty:'把', desc:'工地維修常用', meta:'工具', image:'https://images.unsplash.com/photo-1581147036324-c1c79d7c35c8?auto=format&fit=crop&w=1200&q=80' }];
-    const equipmentItems = [{ sku:'EQ-LD-001', title:'鋁合金梯', qty:'把', desc:'折疊式登高設備', meta:'設備', image:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80' },{ sku:'EQ-LT-002', title:'施工照明燈', qty:'部', desc:'高亮度戶外型', meta:'設備', image:'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80' },{ sku:'EQ-FN-003', title:'工業風扇', qty:'部', desc:'大型通風散熱', meta:'設備', image:'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=80' }];
+    const productData = {
+      helmet: [
+        { sku: 'HL-WH-001', title: '安全帽（白色 ABS）', qty: '項', desc: '白色', meta: '安全帽', image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'HL-BL-001', title: '安全帽｜藍鋼系列', qty: '頂', desc: '藍色工程安全帽', meta: '安全帽', image: 'https://images.unsplash.com/photo-1623060743105-55dbd4099df2?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'HL-YL-003', title: '安全帽｜黃盾標準款', qty: '頂', desc: '黃色工地頭部防護', meta: '安全帽', image: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80' }
+      ],
+      eye: [
+        { sku: 'EP-GL-001', title: '防霧護目鏡', qty: '副', desc: '透明防霧鏡片', meta: '眼面防護', image: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'EP-FS-002', title: '全罩面屏', qty: '件', desc: '防飛濺透明面罩', meta: '眼面防護', image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'EP-WD-003', title: '焊接護目面罩', qty: '個', desc: '深色防強光設計', meta: '眼面防護', image: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80' }
+      ],
+      respiratory: [
+        { sku: 'RP-MS-001', title: '一次性防塵口罩', qty: '盒', desc: 'P2 級別，20 個裝', meta: '呼吸防護', image: 'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'RP-RS-002', title: '半面式呼吸器', qty: '個', desc: '可更換濾芯設計', meta: '呼吸防護', image: 'https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'RP-FL-003', title: '濾盒組件', qty: '對', desc: '適用粉塵與有機氣體', meta: '呼吸防護', image: 'https://images.unsplash.com/photo-1583912086296-be5e8e6b2875?auto=format&fit=crop&w=1200&q=80' }
+      ],
+      hearing: [
+        { sku: 'HR-EP-001', title: '矽膠耳塞', qty: '對', desc: '柔軟貼耳，高降噪', meta: '聽力防護', image: 'https://images.unsplash.com/photo-1580894908361-967195033215?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'HR-MF-002', title: '降噪耳罩', qty: '副', desc: '適合高噪音環境', meta: '聽力防護', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'HR-HM-003', title: '安全帽掛耳罩', qty: '副', desc: '可直接安裝於頭盔', meta: '聽力防護', image: 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1200&q=80' }
+      ],
+      glove: [
+        { sku: 'GL-CU-001', title: '耐切割手套', qty: '雙', desc: 'Level 5, Size L', meta: '手部防護', image: 'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'GL-RB-002', title: '防滑橡膠手套', qty: '雙', desc: '加厚掌面，防滑抓握', meta: '手部防護', image: 'https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'GL-HV-003', title: '耐熱工作手套', qty: '雙', desc: '適合高溫焊接工序', meta: '手部防護', image: 'https://images.unsplash.com/photo-1604147495798-57beb5d6af73?auto=format&fit=crop&w=1200&q=80' }
+      ],
+      foot: [
+        { sku: 'FT-BT-001', title: '鋼頭安全鞋', qty: '對', desc: '防滑鞋底，黑色', meta: '足部防護', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'FT-CV-002', title: '防滑鞋套', qty: '對', desc: '雨天地盤臨時使用', meta: '足部防護', image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'FT-WB-003', title: '防水工作靴', qty: '對', desc: '耐泥水與濕滑地面', meta: '足部防護', image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1200&q=80' }
+      ],
+      body: [
+        { sku: 'BD-VS-001', title: '反光背心', qty: '件', desc: '高可視度黃色款', meta: '身體防護', image: 'https://images.unsplash.com/photo-1599058917765-a780eda07a3e?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'BD-RN-002', title: '防水雨衣套裝', qty: '套', desc: '輕量防風防水', meta: '身體防護', image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'BD-CT-003', title: '防護連身衣', qty: '件', desc: '防塵抗污一次性設計', meta: '身體防護', image: 'https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=1200&q=80' }
+      ],
+      fall: [
+        { sku: 'FL-HN-001', title: '全身式安全帶', qty: '件', desc: '五點式固定設計', meta: '防墮裝備', image: 'https://images.unsplash.com/photo-1604147706283-e29ca8f7d504?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'FL-LN-002', title: '雙鉤緩衝繩', qty: '條', desc: '附緩衝包與雙掛鉤', meta: '防墮裝備', image: 'https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80' },
+        { sku: 'FL-AN-003', title: '可攜式錨點帶', qty: '條', desc: '高空作業固定點配件', meta: '防墮裝備', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80' }
+      ]
+    };
+
+    const materialItems = [
+      { sku: 'MT-CM-001', title: '水泥（50kg）', qty: '包', desc: '一般建築用途', meta: '材料', image: 'https://images.unsplash.com/photo-1513467655676-561b7d489a88?auto=format&fit=crop&w=1200&q=80' },
+      { sku: 'MT-SD-002', title: '建築砂', qty: '袋', desc: '篩選細砂', meta: '材料', image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80' },
+      { sku: 'MT-ST-003', title: '鋼筋束', qty: '束', desc: '高強度結構鋼筋', meta: '材料', image: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1200&q=80' }
+    ];
+
+    const toolItems = [
+      { sku: 'TL-HM-001', title: '鋼柄鐵鎚', qty: '把', desc: '防滑手柄', meta: '工具', image: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1200&q=80' },
+      { sku: 'TL-DR-002', title: '充電電鑽', qty: '部', desc: '雙電池套裝', meta: '工具', image: 'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1200&q=80' },
+      { sku: 'TL-WR-003', title: '活動扳手', qty: '把', desc: '工地維修常用', meta: '工具', image: 'https://images.unsplash.com/photo-1581147036324-c1c79d7c35c8?auto=format&fit=crop&w=1200&q=80' }
+    ];
+
+    const equipmentItems = [
+      { sku: 'EQ-LD-001', title: '鋁合金梯', qty: '把', desc: '折疊式登高設備', meta: '設備', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80' },
+      { sku: 'EQ-LT-002', title: '施工照明燈', qty: '部', desc: '高亮度戶外型', meta: '設備', image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80' },
+      { sku: 'EQ-FN-003', title: '工業風扇', qty: '部', desc: '大型通風散熱', meta: '設備', image: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=80' }
+    ];
+
     const allSafetyProducts = categories.flatMap(category => productData[category.id]);
-    let activeDepartment = 'safety'; let activeCategory = 'helmet'; let searchTerm = '';
-    const departmentMenu = document.getElementById('departmentMenu'); const groupMenu = document.getElementById('groupMenu'); const productsWrap = document.getElementById('products'); const searchInput = document.getElementById('searchInput');
-    function productCard(product) { return `<article class="product" data-sku="${product.sku}" data-title="${product.title}" data-desc="${product.desc}" data-meta="${product.meta}"><div class="product-image"><span class="sku">${product.sku}</span><span class="stock">有貨</span><img alt="${product.title}" src="${product.image}" width="1200" height="1200" loading="lazy"><div class="action-row"><div class="stepper"><span class="qty-minus">−</span><span class="qty-value">1</span><span class="qty-plus">＋</span></div><div class="add-btn">加入購物車</div></div></div><div class="title-line"><h4>${product.title}</h4><div class="qty">數量：${product.qty}</div></div><div class="desc">${product.desc}</div><div class="meta">${product.meta}</div></article>`; }
-    function renderDepartments(){ departmentMenu.innerHTML = departments.map(item => `<a href="#" class="menu-item ${item.dark ? 'dark-folder' : ''} ${item.id===activeDepartment ? 'active' : ''}" data-department="${item.id}"><span>${item.name}</span><span class="count">${item.count}</span></a>`).join(''); departmentMenu.querySelectorAll('[data-department]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); activeDepartment = el.dataset.department; if (activeDepartment === 'safety') activeCategory = 'helmet'; renderAll(); })); }
-    function renderGroups(){ const visible = activeDepartment === 'safety' ? categories : []; groupMenu.innerHTML = visible.map(item => `<a href="#" class="sub-item ${item.id===activeCategory ? 'active' : ''}" data-category="${item.id}"><span>${item.name}</span><span class="count">${item.count}</span></a>`).join(''); groupMenu.querySelectorAll('[data-category]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); activeCategory = el.dataset.category; renderAll(); })); }
-    function getItems(){ if (activeDepartment === 'all') return allSafetyProducts; if (activeDepartment === 'safety') return productData[activeCategory] || []; if (activeDepartment === 'material') return materialItems; if (activeDepartment === 'tool') return toolItems; if (activeDepartment === 'equipment') return equipmentItems; return []; }
-    function matches(product, term){ if (!term) return true; const hay = [product.sku, product.title, product.desc, product.meta].join(' ').toLowerCase(); return hay.includes(term.toLowerCase()); }
-    function renderProducts(){ const items = getItems().filter(p => matches(p, searchTerm)); if (!items.length){ productsWrap.innerHTML = `<div class="no-results">找不到符合「${searchTerm}」的貨品。</div>`; return; } productsWrap.innerHTML = items.map(productCard).join(''); productsWrap.querySelectorAll('.product').forEach(card => { const valueEl = card.querySelector('.qty-value'); const minus = card.querySelector('.qty-minus'); const plus = card.querySelector('.qty-plus'); let qty = Number(valueEl.textContent) || 1; minus.addEventListener('click', () => { qty = Math.max(0, qty - 1); valueEl.textContent = qty; }); plus.addEventListener('click', () => { qty += 1; valueEl.textContent = qty; }); if (searchTerm){ const hay = [card.dataset.sku, card.dataset.title, card.dataset.desc, card.dataset.meta].join(' ').toLowerCase(); if (hay.includes(searchTerm.toLowerCase())) card.classList.add('highlight-match'); } }); }
-    function renderAll(){ renderDepartments(); renderGroups(); renderProducts(); }
-    searchInput.addEventListener('input', e => { searchTerm = e.target.value.trim(); renderProducts(); });
-    searchInput.addEventListener('keydown', e => { if (e.key === 'Enter'){ searchTerm = e.target.value.trim(); renderProducts(); } });
-    window.addEventListener('DOMContentLoaded', renderAll);
+
+    let activeDepartment = 'safety';
+    let activeCategory = 'helmet';
+    let searchTerm = '';
+
+    const frontPage = document.getElementById('frontPage');
+    const catalogueApp = document.getElementById('catalogueApp');
+    const departmentMenu = document.getElementById('departmentMenu');
+    const groupMenu = document.getElementById('groupMenu');
+    const productsWrap = document.getElementById('products');
+    const searchInput = document.getElementById('searchInput');
+
+    function productCard(product) {
+      return `<article class="product" data-sku="${product.sku}" data-title="${product.title}" data-desc="${product.desc}" data-meta="${product.meta}">
+        <div class="product-image">
+          <span class="sku">${product.sku}</span>
+          <span class="stock">有貨</span>
+          <img alt="${product.title}" src="${product.image}" width="1200" height="1200" loading="lazy">
+          <div class="action-row">
+            <div class="stepper"><span class="qty-minus">−</span><span class="qty-value">1</span><span class="qty-plus">＋</span></div>
+            <div class="add-btn">加入購物車</div>
+          </div>
+        </div>
+        <div class="title-line">
+          <h4>${product.title}</h4>
+          <div class="qty">數量：${product.qty}</div>
+        </div>
+        <div class="desc">${product.desc}</div>
+        <div class="meta">${product.meta}</div>
+      </article>`;
+    }
+
+    function renderDepartments() {
+      departmentMenu.innerHTML = departments.map(item => `
+        <a href="#" class="menu-item ${item.dark ? 'dark-folder' : ''} ${item.id === activeDepartment ? 'active' : ''}" data-department="${item.id}">
+          <span>${item.name}</span><span class="count">${item.count}</span>
+        </a>`
+      ).join('');
+
+      departmentMenu.querySelectorAll('[data-department]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          activeDepartment = el.dataset.department;
+          if (activeDepartment === 'safety') activeCategory = 'helmet';
+          renderAll();
+        });
+      });
+    }
+
+    function renderGroups() {
+      const visible = activeDepartment === 'safety' ? categories : [];
+      groupMenu.innerHTML = visible.map(item => `
+        <a href="#" class="sub-item ${item.id === activeCategory ? 'active' : ''}" data-category="${item.id}">
+          <span>${item.name}</span><span class="count">${item.count}</span>
+        </a>`
+      ).join('');
+
+      groupMenu.querySelectorAll('[data-category]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          activeCategory = el.dataset.category;
+          renderAll();
+        });
+      });
+    }
+
+    function getItems() {
+      if (activeDepartment === 'all') return allSafetyProducts;
+      if (activeDepartment === 'safety') return productData[activeCategory] || [];
+      if (activeDepartment === 'material') return materialItems;
+      if (activeDepartment === 'tool') return toolItems;
+      if (activeDepartment === 'equipment') return equipmentItems;
+      return [];
+    }
+
+    function matches(product, term) {
+      if (!term) return true;
+      const hay = [product.sku, product.title, product.desc, product.meta].join(' ').toLowerCase();
+      return hay.includes(term.toLowerCase());
+    }
+
+    function renderProducts() {
+      const items = getItems().filter(p => matches(p, searchTerm));
+
+      if (!items.length) {
+        productsWrap.innerHTML = `<div class="no-results">找不到符合「${searchTerm}」的貨品。</div>`;
+        return;
+      }
+
+      productsWrap.innerHTML = items.map(productCard).join('');
+
+      productsWrap.querySelectorAll('.product').forEach(card => {
+        const valueEl = card.querySelector('.qty-value');
+        const minus = card.querySelector('.qty-minus');
+        const plus = card.querySelector('.qty-plus');
+        let qty = Number(valueEl.textContent) || 1;
+
+        minus.addEventListener('click', () => {
+          qty = Math.max(0, qty - 1);
+          valueEl.textContent = qty;
+        });
+
+        plus.addEventListener('click', () => {
+          qty += 1;
+          valueEl.textContent = qty;
+        });
+
+        if (searchTerm) {
+          const hay = [card.dataset.sku, card.dataset.title, card.dataset.desc, card.dataset.meta].join(' ').toLowerCase();
+          if (hay.includes(searchTerm.toLowerCase())) card.classList.add('highlight-match');
+        }
+      });
+    }
+
+    function renderAll() {
+      renderDepartments();
+      renderGroups();
+      renderProducts();
+    }
+
+    // --- Front page interactions: click category to jump into catalogue ---
+    function openCatalogueWithDepartment(deptId) {
+      activeDepartment = deptId || 'all';
+      if (activeDepartment === 'safety') activeCategory = 'helmet';
+      searchTerm = '';
+      if (searchInput) searchInput.value = '';
+      frontPage.style.display = 'none';
+      catalogueApp.style.display = 'grid';
+      renderAll();
+    }
+
+    document.querySelectorAll('[data-front-department]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const dept = btn.getAttribute('data-front-department');
+        openCatalogueWithDepartment(dept);
+      });
+    });
+
+    const frontGoToAll = document.getElementById('frontGoToAll');
+    if (frontGoToAll) {
+      frontGoToAll.addEventListener('click', () => openCatalogueWithDepartment('all'));
+    }
+
+    const backToFront = document.getElementById('backToFront');
+    if (backToFront) {
+      backToFront.addEventListener('click', () => {
+        catalogueApp.style.display = 'none';
+        frontPage.style.display = 'flex';
+      });
+    }
+
+    // search box behaviour
+    if (searchInput) {
+      searchInput.addEventListener('input', e => {
+        searchTerm = e.target.value.trim();
+        renderProducts();
+      });
+
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          searchTerm = e.target.value.trim();
+          renderProducts();
+        }
+      });
+    }
+
+    // initial: stay on front page; catalogue renders when first opened
   </script>
 </body>
 </html>
