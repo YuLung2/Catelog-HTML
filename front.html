@@ -1,0 +1,226 @@
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安全申領目錄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {--bg:#f5f6f8;--panel:#ffffff;--panel-2:#f7f8fa;--panel-3:#eef1f4;--line:rgba(0,0,0,.10);--line-2:rgba(0,0,0,.14);--text:#111111;--muted:#5e6470;--muted-2:#7a818d;--success-bg:#daf7e5;--success-text:#2a7f4f;--shadow:0 16px 40px rgba(0,0,0,.10);--accent:#0b8f5a;}
+    * { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; background:var(--bg); color:var(--text); }
+    body { font-family:"Inter","Noto Sans TC",sans-serif; overflow:hidden; background:var(--bg); color:var(--text); }
+    button, input { font:inherit; }
+    a, a:visited { text-decoration:none; }
+
+    .front-page { min-height:100vh; background:radial-gradient(circle at top, rgba(255,255,255,.55), transparent 55%), var(--bg); display:flex; flex-direction:column; }
+    .front-topbar { height:60px; padding:0 32px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(0,0,0,.08); background:#ffffff; }
+    .front-logo { display:flex; align-items:center; gap:10px; font-size:18px; font-weight:800; letter-spacing:.03em; }
+    .front-logo-mark { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#ff6b3c,#ffb347); display:grid; place-items:center; font-weight:900; font-size:16px; color:#111; }
+    .front-top-links { display:flex; gap:20px; font-size:13px; color:var(--muted-2); }
+    .front-main { flex:1; padding:18px 32px 40px; overflow:auto; }
+
+    .front-search-wrap { max-width:840px; margin:0 auto 18px; }
+    .front-search-label { position:relative; display:block; }
+    .front-search-input { width:100%; height:52px; border-radius:999px; background:#ffffff; border:1px solid rgba(0,0,0,.12); color:#111111; padding:0 54px 0 54px; outline:none; font-size:15px; box-shadow:0 14px 30px rgba(0,0,0,.10); }
+    .front-search-icon { position:absolute; left:18px; top:50%; transform:translateY(-50%); color:#7d8088; }
+    .front-search-btn { position:absolute; right:10px; top:50%; transform:translateY(-50%); border:none; border-radius:999px; padding:6px 14px; background:#0bbf72; color:#111; font-size:13px; font-weight:700; cursor:pointer; }
+
+    .front-hero-row { display:grid; grid-template-columns:minmax(0,2.3fr) minmax(0,1.7fr); gap:18px; margin-bottom:30px; max-width:1120px; margin-left:auto; margin-right:auto; }
+    .front-hero-card { border-radius:18px; padding:20px 24px; background:radial-gradient(circle at top left, #ff8456, #d62839 58%, #781c2f 100%); color:#fff; position:relative; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.20); }
+    .front-hero-eyebrow { font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.9; margin-bottom:8px; }
+    .front-hero-title { font-size:26px; font-weight:900; margin-bottom:6px; }
+    .front-hero-sub { font-size:14px; max-width:360px; opacity:.92; margin-bottom:16px; line-height:1.5; }
+    .front-hero-bullets { font-size:13px; margin-bottom:18px; opacity:.95; }
+    .front-hero-bullets span { display:inline-block; margin-right:10px; }
+    .front-hero-cta { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:999px; border:none; background:#111; color:#fff; font-size:14px; font-weight:700; cursor:pointer; }
+    .front-hero-tag { position:absolute; right:18px; bottom:16px; font-size:11px; padding:6px 10px; border-radius:999px; background:rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.24); }
+    .front-hero-secondary { border-radius:18px; padding:20px 22px; background:linear-gradient(135deg,#f3f7fb,#e7eef6 45%,#dfe8f1 100%); color:#123; box-shadow:0 18px 40px rgba(0,0,0,.10); display:flex; flex-direction:column; justify-content:space-between; }
+    .front-hero-secondary h3 { margin:0 0 6px; font-size:18px; font-weight:800; }
+    .front-hero-secondary p { margin:0 0 12px; font-size:13px; line-height:1.5; }
+    .front-hero-secondary ul { margin:0 0 12px 16px; padding:0; font-size:12px; }
+    .front-hero-secondary li { margin-bottom:4px; }
+    .front-hero-chip { align-self:flex-start; padding:6px 11px; border-radius:999px; border:1px solid rgba(0,0,0,.10); font-size:11px; display:inline-flex; align-items:center; gap:6px; }
+
+    .front-section-title { display:flex; align-items:center; justify-content:space-between; margin:0 auto 14px; max-width:1120px; }
+    .front-section-title h2 { margin:0; font-size:30px; font-weight:800; }
+    .front-section-title span { font-size:13px; color:var(--muted-2); }
+    .front-category-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:14px; margin:0 auto 18px; max-width:1120px; }
+    .front-cat-card { border-radius:16px; background:#ffffff; border:1px solid rgba(0,0,0,.08); padding:16px 14px; display:flex; flex-direction:column; gap:10px; cursor:pointer; transition:background .16s ease, transform .12s ease, box-shadow .12s ease, border-color .16s ease; min-height:110px; color:#111; }
+    .front-cat-card:hover { background:#f2f6fa; transform:translateY(-2px); box-shadow:0 12px 26px rgba(0,0,0,.10); border-color:rgba(11,191,114,.5); }
+    .front-cat-icon { width:60px; height:60px; border-radius:12px; background:rgba(0,0,0,.04); display:grid; place-items:center; font-size:30px; }
+    .front-cat-label-main { font-size:25px; font-weight:800; color:#111111; }
+    .front-cat-label-sub { font-size:12px; color:#4f5663; }
+    .front-hint-row { display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted-2); max-width:1120px; margin:0 auto; }
+    .front-hint-row button { border:none; background:none; padding:0; color:var(--accent); cursor:pointer; font-size:12px; }
+
+    .app { height:100vh; display:grid; grid-template-rows:32px 1fr; background:radial-gradient(circle at top, rgba(255,255,255,.35), transparent 28%), var(--bg); }
+    .top-alert { display:flex; align-items:center; justify-content:space-between; padding:0 14px; background:#fff4ec; color:#8d5d44; border-bottom:1px solid rgba(0,0,0,.08); font-size:10px; letter-spacing:.01em; white-space:nowrap; }
+    .top-alert .right { display:flex; align-items:center; gap:14px; }
+    .pill-sync { padding:4px 10px; border-radius:999px; background:#c35f67; color:#fff; font-weight:700; font-size:12px; }
+    .shell { display:grid; grid-template-columns:198px 1fr 58px; min-height:0; }
+    .sidebar { border-right:1px solid rgba(0,0,0,.08); padding:98px 18px 18px; background:linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,0)); overflow:auto; }
+    .sidebar h3 { margin:0 0 8px; font-size:19px; font-weight:900; letter-spacing:.02em; }
+    .sidebar .sub { color:var(--muted); font-size:13px; margin-bottom:28px; line-height:1.35; }
+    .section-label { margin:18px 0 8px; font-size:14px; font-weight:800; color:#111111; }
+    .menu-list, .sub-list { display:flex; flex-direction:column; gap:6px; }
+    .menu-item, .sub-item { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:34px; padding:0 10px; border-radius:12px; color:#3d434d; font-size:13px; text-decoration:none; }
+    .menu-item:hover, .sub-item:hover { background:rgba(0,0,0,.04); color:#111; }
+    .menu-item.active, .sub-item.active { background:rgba(11,143,90,.10); color:#0b8f5a; box-shadow:inset 0 0 0 1px rgba(11,143,90,.08); }
+    .menu-item.dark-folder { background:#ffffff; border:1px solid rgba(0,0,0,.08); color:#111111; box-shadow:inset 0 0 0 1px rgba(255,255,255,.03); }
+    .menu-item .count, .sub-item .count { color:#9d9fa7; }
+    .menu-item.active .count, .sub-item.active .count { color:#0b8f5a; }
+    .sub-item { padding-left:8px; color:#4d535d; }
+    .main { padding:14px 22px 24px; overflow:auto; min-width:0; }
+    .toolbar { display:grid; grid-template-columns:68px minmax(440px, 1fr) auto auto; gap:18px; align-items:center; margin-bottom:18px; }
+    .icon-box { width:42px; height:42px; border-radius:14px; background:#efefef; color:#111; display:grid; place-items:center; box-shadow:var(--shadow); }
+    .search { position:relative; }
+    .search input { width:100%; height:42px; border-radius:14px; background:#ffffff; border:1px solid rgba(0,0,0,.12); color:#111111; padding:0 18px 0 44px; outline:none; font-size:14px; }
+    .search svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#7d8088; }
+    .toolbar-link { color:#3d434d; font-size:14px; white-space:nowrap; cursor:pointer; }
+    .cart-btn { height:42px; padding:0 16px; border:0; border-radius:14px; background:#111111; color:#ffffff; display:inline-flex; align-items:center; gap:9px; font-weight:800; white-space:nowrap; }
+    .products { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:10px; }
+    .product { background:linear-gradient(180deg, #ffffff, #f8f9fb); border:1px solid var(--line-2); border-radius:16px; padding:8px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.02); min-width:0; position:relative; overflow:visible; }
+    .product-image { position:relative; overflow:hidden; border-radius:12px; aspect-ratio:1 / 1; background:linear-gradient(180deg, #f5f6f8, #e9edf2); margin-bottom:8px; }
+    .product-image img { width:100%; height:100%; object-fit:cover; display:block; }
+    .sku, .stock { position:absolute; top:8px; font-size:12px; font-weight:800; border-radius:999px; padding:5px 9px; letter-spacing:.02em; }
+    .sku { left:8px; background:rgba(35,35,39,.92); color:#d7d7db; border:1px solid rgba(255,255,255,.09); }
+    .stock { right:8px; background:var(--success-bg); color:var(--success-text); }
+    .action-row { position:absolute; left:10px; right:10px; bottom:8px; display:grid; grid-template-columns:72px 1fr; gap:8px; }
+    .stepper, .add-btn { height:28px; border-radius:10px; border:1px solid rgba(0,0,0,.12); background:rgba(255,255,255,.92); color:#111111; display:flex; align-items:center; justify-content:center; font-weight:700; backdrop-filter:blur(8px); }
+    .stepper { justify-content:space-between; padding:0 10px; }
+    .stepper span:nth-child(2) { min-width:18px; text-align:center; }
+    .qty-minus, .qty-plus { cursor:pointer; user-select:none; }
+    .add-btn { background:#111111; color:#ffffff; gap:8px; font-size:14px; }
+    .title-line { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:2px; }
+    .product h4 { margin:0; font-size:13px; font-weight:900; color:#111111; text-decoration:none; }
+    .qty { color:#90929a; font-size:12px; white-space:nowrap; }
+    .desc, .meta { color:#4d535d; font-size:11px; line-height:1.35; }
+    .meta { color:#7b808a; margin-top:3px; font-size:11px; }
+    .floating { display:flex; align-items:center; justify-content:center; position:relative; }
+    .float-btn { width:34px; height:34px; border-radius:999px; background:#ffffff; border:1px solid rgba(0,0,0,.12); color:#111111; display:grid; place-items:center; box-shadow:var(--shadow); }
+    .muted-small { color:var(--muted-2); font-size:11px; }
+    .sidebar::-webkit-scrollbar, .main::-webkit-scrollbar { width:10px; height:10px; }
+    .sidebar::-webkit-scrollbar-thumb, .main::-webkit-scrollbar-thumb { background:rgba(0,0,0,.10); border-radius:999px; }
+    .highlight-match { outline:2px solid #ffd56a; outline-offset:0; box-shadow:0 0 0 3px rgba(255,213,106,.12); }
+    .no-results { grid-column:1 / -1; padding:24px; border:1px dashed rgba(0,0,0,.18); border-radius:16px; color:#4d535d; text-align:center; }
+
+    .toggle-info-btn { width:100%; height:30px; margin-top:8px; border:none; border-radius:10px; background:#eef1f4; color:#2f3440; font-size:11px; font-weight:800; cursor:pointer; }
+    .product-details { position:absolute; left:8px; right:8px; top:calc(100% - 6px); z-index:20; background:#ffffff; border:1px solid rgba(0,0,0,.10); border-radius:14px; padding:10px; max-height:0; overflow:hidden; opacity:0; pointer-events:none; transition:opacity .2s ease, max-height .2s ease; box-shadow:0 12px 30px rgba(0,0,0,.12); }
+    .product-details .row { display:flex; flex-wrap:wrap; gap:4px 8px; }
+    .product-details .label { font-weight:800; color:#2f3440; }
+    .product-details .chips { display:flex; flex-wrap:wrap; gap:4px; }
+    .product.expanded { z-index:30; }
+    .product.expanded .product-details { max-height:900px; opacity:1; pointer-events:auto; }
+    .chip { display:inline-flex; align-items:center; padding:2px 6px; border-radius:999px; background:#eef1f4; border:1px solid rgba(0,0,0,.06); color:#3d434d; }
+
+    @media (max-width:1180px) {
+      body { overflow:auto; }
+      .front-main { padding:18px 16px 28px; }
+      .front-hero-row { grid-template-columns:1fr; }
+      .front-category-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+      .app { height:auto; min-height:100vh; }
+      .shell { grid-template-columns:1fr; }
+      .sidebar, .floating { display:none; }
+      .main { padding:16px; }
+      .toolbar { grid-template-columns:52px 1fr auto auto; }
+      .products { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width:760px) {
+      .front-category-grid { grid-template-columns:1fr; }
+      .products { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+ <div id="frontPage" class="front-page">
+    <header class="front-topbar">
+      <div class="front-logo">
+        <div class="front-logo-mark">S</div>
+        <span>Site Safety Catalogue</span>
+      </div>
+      <div class="front-top-links">
+        <span>安全用品目錄</span>
+        <span>申領流程</span>
+        <span>使用守則</span>
+      </div>
+    </header>
+    <main class="front-main">
+      <section class="front-search-wrap">
+        <label class="front-search-label">
+          <svg class="front-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg>
+          <input id="frontSearchInput" class="front-search-input" type="text" placeholder="掃描或輸入貨品編號或名稱，直接搜尋整個目錄..." />
+          <button type="button" class="front-search-btn" id="frontSearchBtn">搜尋</button>
+        </label>
+      </section>
+
+      <section class="front-hero-row">
+        <article class="front-hero-card">
+          <div class="front-hero-eyebrow">SAFETY FIRST · 人人有責</div>
+          <div class="front-hero-title">上工前先檢查，合適裝備保你一日平安。</div>
+          <p class="front-hero-sub">白帽、反光衣、安全鞋，由頭到腳做足防護，減少意外，令同事同家人都放心。</p>
+          <div class="front-hero-bullets">
+            <span>• 安全裝備唔慳用，意外先會慳少少</span>
+            <span>• 見到危險要即時報</span>
+            <span>• 工友互相提醒，安全加倍</span>
+          </div>
+          <button class="front-hero-cta" type="button" data-front-department="safety">
+            <span>立即揀選安全用品</span>
+            <span>➜</span>
+          </button>
+          <div class="front-hero-tag">工地安全標語 · Demo 版</div>
+        </article>
+        <article class="front-hero-secondary">
+          <div>
+            <h3>今日記得戴好安全帽、扣好安全帶。</h3>
+            <p>高空作業前先檢查錨點、繩索同安全帶狀況，任何磨損或懷疑即時停用並更換。</p>
+            <ul>
+              <li>每日開工前做一次自我檢查</li>
+              <li>遇到設備損耗，唔好硬撐，用系統申領新裝備</li>
+              <li>安全裝備係保命工具，不是裝飾</li>
+            </ul>
+          </div>
+          <div class="front-hero-chip">
+            <span>🔐 安全文化由你開始</span>
+          </div>
+        </article>
+      </section>
+
+      <section>
+        <div class="front-section-title">
+          <h2>尋找產品</h2>
+          <span>點擊下列類別，開始瀏覽貨品。</span>
+        </div>
+        <div class="front-category-grid">
+          <button class="front-cat-card" type="button" data-front-department="all">
+            <div class="front-cat-icon">📦</div>
+            <div class="front-cat-label-main">所有貨品</div>
+            <div class="front-cat-label-sub">一次過瀏覽全部現有貨品</div>
+          </button>
+          <button class="front-cat-card" type="button" data-front-department="safety">
+            <div class="front-cat-icon">🦺</div>
+            <div class="front-cat-label-main">安全用品</div>
+            <div class="front-cat-label-sub">安全帽、反光衣、安全鞋、防墮裝備等</div>
+          </button>
+          <button class="front-cat-card" type="button" data-front-department="material">
+            <div class="front-cat-icon">🧱</div>
+            <div class="front-cat-label-main">材料</div>
+            <div class="front-cat-label-sub">水泥、建築砂、鋼筋等建築材料</div>
+          </button>
+          <button class="front-cat-card" type="button" data-front-department="tool">
+            <div class="front-cat-icon">🛠️</div>
+            <div class="front-cat-label-main">工具</div>
+            <div class="front-cat-label-sub">手工具、電動工具、維修工具</div>
+          </button>
+          <button class="front-cat-card" type="button" data-front-department="equipment">
+            <div class="front-cat-icon">⚙️</div>
+            <div class="front-cat-label-main">設備</div>
+            <div class="front-cat-label-sub">梯、照明燈、風扇等工地設備</div>
+          </button>
+        </div>
+        <div class="front-hint-row">
+          <span>貼士：揀好類別之後，可以再用編號或名稱搜尋，例如「HL-WH-001」。</span>
+          <button type="button" id="frontGoToAll">直接進入目錄頁面</button>
+        </div>
+      </section>
+    </main>
+  </div> 
