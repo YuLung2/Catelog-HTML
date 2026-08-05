@@ -279,7 +279,7 @@
         { id: 'urgent', name: '急救與緊急應變裝備', count: 3 },
         { id: 'fire', name: '防火及滅火設備', count: 3 },
         { id: 'high', name: '高空作業安全', count: 3 },
-        { id: 'green', name: '環境保護用品', count: 3 },
+        { id: 'green', name: '環境保護用品', count: 3 }
 
       ];
 
@@ -414,7 +414,7 @@
           el.addEventListener('click', e => {
             e.preventDefault();
             activeDepartment = el.dataset.department;
-            if (activeDepartment === 'safety') activeCategory = 'helmet';
+            if (activeDepartment === 'safety') activeCategory = 'PPE';
             renderAll();
           });
         });
